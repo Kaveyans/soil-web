@@ -1,0 +1,78 @@
+:root {
+  --bg: #f7faf9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent-green: #2e7d32;
+  --accent-blue: #2563eb;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  height: 100%;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  gap: 12px;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.nav a.active {
+  background: #eef2ff;
+  color: var(--accent-blue);
+}
+.container {
+  padding: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.kpi-title { color: var(--muted); font-size: 12px; }
+.kpi-value { font-size: 28px; font-weight: 700; }
+.section-title { font-weight: 600; margin-bottom: 12px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; }
+.status-pill { padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+.status-green { background: #e8f5e9; color: var(--accent-green); }
+.status-yellow { background: #fffde7; color: #b45309; }
+.status-red { background: #ffebee; color: #b91c1c; }
+.actions { display: flex; gap: 8px; }
+.button { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+.button.primary { background: var(--accent-green); color: white; border: none; }
+.sdg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.map-container { height: 420px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.subtitle { color: var(--muted); }
