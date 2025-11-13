@@ -1,0 +1,27 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Dependency directories
+node_modules/
+
+# Vite build output
+dist/
+
+# Vite local development server cache
+.vite/
+
+# dotenv environment variables file
+.env
+.env.local
+.env.*.local
+
+# IDE directories and files
+.idea/
+.vscode/

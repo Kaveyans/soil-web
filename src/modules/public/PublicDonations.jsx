@@ -5,29 +5,49 @@ const donations = [
 
 export default function PublicDonations() {
   return (
-    <div>
-      <h2 className="section-title">Donations (Blockchain-verified)</h2>
-      <div className="card">
-        <table className="table">
-          <thead>
+    <section className="space-y-8">
+      <header className="space-y-2">
+        <h2 className="text-3xl font-semibold tracking-tight text-white">Donations (Blockchain-verified)</h2>
+        <p className="text-sm text-slate-400">
+          Every contribution is recorded on-chain and traceable back to the project it powers.
+        </p>
+      </header>
+
+      <div className="glass-card overflow-hidden ring-1 ring-inset ring-white/10">
+        <table className="min-w-full divide-y divide-white/5 text-sm">
+          <thead className="bg-white/5 text-left text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">
             <tr>
-              <th>Donor wallet</th><th>Tx Hash</th><th>Date</th><th>Amount</th><th>Project</th><th>Actions</th>
+              <th className="px-6 py-4">Donor wallet</th>
+              <th className="px-6 py-4">Tx Hash</th>
+              <th className="px-6 py-4">Date</th>
+              <th className="px-6 py-4">Amount</th>
+              <th className="px-6 py-4">Project</th>
+              <th className="px-6 py-4">Explorer</th>
             </tr>
           </thead>
-          <tbody>
-            {donations.map((d, i) => (
-              <tr key={i}>
-                <td>{d.wallet}</td>
-                <td>{d.tx}</td>
-                <td>{d.date}</td>
-                <td>{d.amount}</td>
-                <td>{d.project}</td>
-                <td><a className="button" href={`https://polygonscan.com/tx/${d.tx}`} target="_blank">View on PolygonScan</a></td>
+          <tbody className="divide-y divide-white/5">
+            {donations.map(donation => (
+              <tr key={donation.tx} className="transition hover:bg-white/5">
+                <td className="px-6 py-4 font-medium text-white">{donation.wallet}</td>
+                <td className="px-6 py-4 text-slate-300">{donation.tx}</td>
+                <td className="px-6 py-4 text-slate-300">{donation.date}</td>
+                <td className="px-6 py-4 text-emerald-300">{donation.amount}</td>
+                <td className="px-6 py-4 text-slate-300">{donation.project}</td>
+                <td className="px-6 py-4">
+                  <a
+                    className="inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200 ring-1 ring-inset ring-white/10 transition hover:bg-white/10"
+                    href={`https://polygonscan.com/tx/${donation.tx}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View on PolygonScan
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   )
 }

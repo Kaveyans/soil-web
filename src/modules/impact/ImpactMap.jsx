@@ -8,23 +8,31 @@ const projects = [
 
 export default function ImpactMap() {
   return (
-    <div>
-      <h2 className="section-title">Interactive Map</h2>
-      <div className="map-container">
-        <MapContainer center={[12.9716, 77.5946]} zoom={11} style={{ height: '100%', width: '100%' }}>
-          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OpenStreetMap contributors" />
-          {projects.map(p => (
-            <Marker key={p.id} position={p.pos}>
-              <Popup>
-                <div style={{ fontWeight: 700 }}>{p.name}</div>
-                <div className="subtitle">Carbon sequestration: {p.carbon}</div>
-                <div className="subtitle">Water saved: {p.water}</div>
-                <div className="subtitle">Soil health score: {p.soil}</div>
-              </Popup>
-            </Marker>
-          ))}
-        </MapContainer>
+    <section className="space-y-8">
+      <header className="space-y-2">
+        <h2 className="text-3xl font-semibold tracking-tight text-white">Interactive Map</h2>
+        <p className="text-sm text-slate-400">
+          Explore where impact is unfolding. Each project site tracks carbon, water and soil health improvements.
+        </p>
+      </header>
+
+      <div className="glass-card overflow-hidden ring-1 ring-inset ring-white/10">
+        <div className="h-[28rem] w-full">
+          <MapContainer center={[12.9716, 77.5946]} zoom={11} className="h-full w-full">
+            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OpenStreetMap contributors" />
+            {projects.map(project => (
+              <Marker key={project.id} position={project.pos}>
+                <Popup>
+                  <div className="font-semibold text-slate-800">{project.name}</div>
+                  <div className="text-sm text-slate-500">Carbon sequestration: {project.carbon}</div>
+                  <div className="text-sm text-slate-500">Water saved: {project.water}</div>
+                  <div className="text-sm text-slate-500">Soil health score: {project.soil}</div>
+                </Popup>
+              </Marker>
+            ))}
+          </MapContainer>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
